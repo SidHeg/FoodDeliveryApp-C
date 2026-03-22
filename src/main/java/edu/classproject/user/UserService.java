@@ -8,4 +8,6 @@ public interface UserService {
     User getUser(String userId);
 
     List<User> getAllUsers();
+
+    User registerUser(String name,String email,UserRole role);    
 }

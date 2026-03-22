@@ -13,9 +13,7 @@ public class DefaultUserService implements UserService {
 
     @Override
     public User registerCustomer(String name, String email) {
-        User user = new User(IdGenerator.nextId("USR"), name, email, UserRole.CUSTOMER);
-        userRepository.save(user);
-        return user;
+        return registerUser(name, email, UserRole.CUSTOMER);
     }
 
     @Override
@@ -27,5 +25,28 @@ public class DefaultUserService implements UserService {
     @Override
     public List<User> getAllUsers() {
         return userRepository.findAll();
+    }
+
+    @Override
+    public User registerUser(String name, String email, UserRole role) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name is required");
+        }
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException("Email is required");
+        }
+        if (role == null) {
+            throw new IllegalArgumentException("Role is required");
+        }
+
+        String normalizedEmail = email.trim();
+        userRepository.findByEmail(normalizedEmail)
+                .ifPresent(existing -> {
+                    throw new IllegalArgumentException("Email already exists: " + normalizedEmail);
+                });
+
+        User user = new User(IdGenerator.nextId("USR"), name.trim(), normalizedEmail, role);
+        userRepository.save(user);
+        return user;
     }
 }

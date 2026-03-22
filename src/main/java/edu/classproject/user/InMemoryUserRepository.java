@@ -23,4 +23,14 @@ public class InMemoryUserRepository implements UserRepository {
     public List<User> findAll() {
         return new ArrayList<>(storage.values());
     }
+
+    @Override
+    public Optional<User> findByEmail(String email){
+        for (User user: storage.values()){
+            if(user.email().equalsIgnoreCase(email)){
+                return Optional.of(user);
+            }
+        }
+        return Optional.empty();
+    }
 }
