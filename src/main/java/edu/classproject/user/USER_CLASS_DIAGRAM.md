@@ -1,4 +1,3 @@
-# User Module Class Diagram (Current Implementation)
 
 ```mermaid
 classDiagram
