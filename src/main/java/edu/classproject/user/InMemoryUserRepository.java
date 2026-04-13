@@ -25,9 +25,20 @@ public class InMemoryUserRepository implements UserRepository {
     }
 
     @Override
-    public Optional<User> findByEmail(String email){
-        for (User user: storage.values()){
-            if(user.email().equalsIgnoreCase(email)){
+    public List<User> findByRole(UserRole role) {
+        List<User> users = new ArrayList<>();
+        for (User user : storage.values()) {
+            if (user.role() == role) {
+                users.add(user);
+            }
+        }
+        return users;
+    }
+
+    @Override
+    public Optional<User> findByEmail(String email) {
+        for (User user : storage.values()) {
+            if (user.email().equalsIgnoreCase(email)) {
                 return Optional.of(user);
             }
         }
