@@ -7,12 +7,18 @@ public class User {
     private final String name;
     private final String email;
     private final UserRole role;
+    private final UserStatus status;
 
     public User(String userId, String name, String email, UserRole role) {
+        this(userId, name, email, role, UserStatus.ACTIVE);
+    }
+
+    public User(String userId, String name, String email, UserRole role, UserStatus status) {
         this.userId = userId;
         this.name = name;
         this.email = email;
         this.role = role;
+        this.status = status;
     }
 
     public String userId() {
@@ -29,6 +35,18 @@ public class User {
 
     public UserRole role() {
         return role;
+    }
+
+    public UserStatus status() {
+        return status;
+    }
+
+    public User withProfile(String newName, String newEmail) {
+        return new User(userId, newName, newEmail, role, status);
+    }
+
+    public User withStatus(UserStatus newStatus) {
+        return new User(userId, name, email, role, newStatus);
     }
 
     @Override

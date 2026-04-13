@@ -9,4 +9,9 @@ public interface UserRepository {
     Optional<User> findById(String userId);
 
     List<User> findAll();
+
+    List<User> findByRole(UserRole role);
+
+    Optional<User> findByEmail(String email);
 }
+
