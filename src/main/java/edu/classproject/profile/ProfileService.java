@@ -1,9 +1,9 @@
 package edu.classproject.profile;
 
 public interface ProfileService {
-    CustomerProfile upsertProfile(String userId, String phoneNumber);
+    UpsertProfileResponse upsertProfile(UpsertProfileRequest request);
 
-    CustomerProfile addAddress(String userId, Address address);
+    AddAddressResponse addAddress(AddAddressRequest request);
 
-    CustomerProfile getProfile(String userId);
+    ProfileResponse getProfile(String userId);
 }

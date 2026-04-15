@@ -1,0 +1,98 @@
+@startuml Team3ProfileClassDiagram
+skinparam classAttributeIconSize 0
+left to right direction
+
+interface UserService {
+  +registerCustomer(name: String, email: String): User
+  +getUser(userId: String): User
+  +getAllUsers(): List<User>
+}
+
+class User {
+  +userId(): String
+  +name(): String
+  +email(): String
+  +role(): UserRole
+}
+
+interface ProfileService {
+  +upsertProfile(request: UpsertProfileRequest): UpsertProfileResponse
+  +addAddress(request: AddAddressRequest): AddAddressResponse
+  +getProfile(userId: String): ProfileResponse
+}
+
+class DefaultProfileService {
+  -userService: UserService
+  -profileRepository: ProfileRepository
+  +upsertProfile(request: UpsertProfileRequest): UpsertProfileResponse
+  +addAddress(request: AddAddressRequest): AddAddressResponse
+  +getProfile(userId: String): ProfileResponse
+}
+
+interface ProfileRepository {
+  +save(profile: CustomerProfile): void
+  +findByUserId(userId: String): Optional<CustomerProfile>
+}
+
+class InMemoryProfileRepository {
+  -storage: Map<String, CustomerProfile>
+  +save(profile: CustomerProfile): void
+  +findByUserId(userId: String): Optional<CustomerProfile>
+}
+
+class CustomerProfile {
+  +userId: String
+  +phoneNumber: String
+  +addresses: List<Address>
+}
+
+class Address {
+  +label: String
+  +line1: String
+  +city: String
+  +state: String
+  +postalCode: String
+}
+
+class UpsertProfileRequest {
+  +userId: String
+  +phoneNumber: String
+}
+
+class UpsertProfileResponse {
+  +profile: CustomerProfile
+  +status: String
+}
+
+class AddAddressRequest {
+  +userId: String
+  +address: Address
+}
+
+class AddAddressResponse {
+  +profile: CustomerProfile
+  +status: String
+}
+
+class ProfileResponse {
+  +profile: CustomerProfile
+}
+
+class AddressValidator {
+  +validate(address: Address): void
+}
+
+ProfileService <|.. DefaultProfileService
+ProfileRepository <|.. InMemoryProfileRepository
+DefaultProfileService --> ProfileRepository
+DefaultProfileService --> UserService
+DefaultProfileService --> AddressValidator
+DefaultProfileService ..> UpsertProfileRequest
+DefaultProfileService ..> UpsertProfileResponse
+DefaultProfileService ..> AddAddressRequest
+DefaultProfileService ..> AddAddressResponse
+DefaultProfileService ..> ProfileResponse
+UserService --> User
+CustomerProfile *-- "0..*" Address
+
+@enduml
